@@ -1,6 +1,6 @@
 import numpy as np
 
-from scripts.run_ocr_ablation import preprocess_for_method
+from alpr.experiments import preprocess_for_method
 
 
 def test_adaptive_preprocessing_is_supported():

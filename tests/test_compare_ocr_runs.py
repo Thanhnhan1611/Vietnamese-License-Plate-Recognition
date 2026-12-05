@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.compare_ocr_runs import compare_prediction_files
+from alpr.comparison import compare_prediction_rows
 
 
 def _row(path, method, prediction):
@@ -24,7 +24,7 @@ def test_paired_comparison_requires_same_samples_and_groups():
         "b.jpg": _row("b.jpg", "adaptive", "A1"),
         "c.jpg": _row("c.jpg", "adaptive", "A1"),
     }
-    result = compare_prediction_files(baseline, candidate, n_resamples=200, seed=10)
+    result = compare_prediction_rows(baseline, candidate, n_resamples=200, seed=10)
     assert result["baseline_accuracy"] == pytest.approx(1 / 3)
     assert result["candidate_accuracy"] == pytest.approx(1.0)
     assert result["observed_delta"] == pytest.approx(2 / 3)
@@ -35,4 +35,4 @@ def test_paired_comparison_rejects_different_ground_truth():
     baseline = {"a.jpg": _row("a.jpg", "original", "A1")}
     candidate = {"a.jpg": {**_row("a.jpg", "adaptive", "A1"), "ground_truth": "B2"}}
     with pytest.raises(ValueError, match="Ground-truth mismatch"):
-        compare_prediction_files(baseline, candidate, n_resamples=100)
+        compare_prediction_rows(baseline, candidate, n_resamples=100)

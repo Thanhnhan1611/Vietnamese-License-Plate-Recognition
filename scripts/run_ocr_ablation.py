@@ -12,12 +12,10 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import cv2
-import numpy as np
 
+from alpr.experiments import preprocess_for_method
 from alpr.metrics import corpus_cer, exact_match_accuracy, normalize_plate
 from alpr.ocr import EasyOcrReader
-from alpr.preprocessing import preprocess
-from alpr.quality import QualityStats, adaptive_preprocess
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -33,22 +31,6 @@ def package_version(name: str) -> str:
         return version(name)
     except PackageNotFoundError:
         return "not-installed"
-
-
-def preprocess_for_method(
-    image: np.ndarray,
-    method: str,
-    low_brightness: float = 75.0,
-    low_contrast: float = 28.0,
-) -> tuple[np.ndarray, str, QualityStats | None]:
-    """Apply a fixed transform or the configured adaptive selector."""
-    if method == "adaptive":
-        return adaptive_preprocess(
-            image,
-            low_brightness=low_brightness,
-            low_contrast=low_contrast,
-        )
-    return preprocess(image, method), method, None
 
 
 def metric_summary(references: list[str], hypotheses: list[str], elapsed: list[float]) -> dict:
@@ -99,7 +81,6 @@ def main() -> None:
     if args.low_brightness < 0 or args.low_contrast < 0:
         raise ValueError("Adaptive thresholds must be non-negative")
 
-    # One OCR instance and identical test crops are reused across all methods.
     ocr_reader = EasyOcrReader(gpu=args.gpu)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     predictions: list[dict[str, str | float | int]] = []
@@ -148,7 +129,6 @@ def main() -> None:
             by_condition[condition]["hypotheses"].append(prediction)
             by_condition[condition]["latency"].append(total_seconds)
 
-            # Per-image values are local research artifacts; do not commit them publicly.
             predictions.append({
                 "image_path": row["image_path"],
                 "group_id": row.get("group_id", ""),

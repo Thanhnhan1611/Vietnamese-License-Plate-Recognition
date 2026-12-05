@@ -3,7 +3,7 @@ import json
 import cv2
 import numpy as np
 
-from scripts.validate_manifest import validate_rows
+from alpr.manifest import validate_manifest_rows
 
 
 def test_manifest_validation_detects_duplicate_and_bad_bbox(tmp_path):
@@ -34,13 +34,12 @@ def test_manifest_validation_detects_duplicate_and_bad_bbox(tmp_path):
             "y2": "10",
         },
     ]
-    report = validate_rows(rows, tmp_path)
+    report = validate_manifest_rows(rows, tmp_path)
     codes = [issue["code"] for issue in report["issues"]]
     assert "duplicate_image_path" in codes
     assert "exact_duplicate_cross_split" in codes
     assert "invalid_bbox_geometry" in codes
     assert report["errors"] >= 1
-    # Reports must not expose plate transcriptions or group identifiers.
     serialized = json.dumps(report)
     assert "59A12345" not in serialized
     assert "vehicle1" not in serialized
@@ -48,6 +47,6 @@ def test_manifest_validation_detects_duplicate_and_bad_bbox(tmp_path):
 
 def test_manifest_validation_handles_missing_image(tmp_path):
     rows = [{"image_path": "missing.jpg", "ground_truth": "59A123", "group_id": "g1"}]
-    report = validate_rows(rows, tmp_path)
+    report = validate_manifest_rows(rows, tmp_path)
     assert report["existing_image_files"] == 0
     assert any(issue["code"] == "image_not_found" for issue in report["issues"])
