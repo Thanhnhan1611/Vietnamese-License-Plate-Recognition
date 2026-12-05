@@ -8,7 +8,7 @@ A research-oriented, reproducible system for Vietnamese license-plate detection 
 
 On a fixed Vietnamese plate-crop test set, do quality-aware preprocessing strategies improve exact plate recognition and character error rate compared with an unprocessed OCR baseline and fixed preprocessing, and what is their runtime cost?
 
-The working contribution is a controlled, leakage-aware empirical study on Vietnamese plate data. Do not claim that YOLO+OCR, CLAHE, or adaptive enhancement is new without a verified literature review.
+The working contribution is a controlled, leakage-aware empirical study on Vietnamese plate data, implemented and evaluated within a complete ALPR pipeline. The project scope includes YOLO detection, cropping, quality assessment, preprocessing, OCR, post-processing, end-to-end evaluation, latency analysis and a reproducible demo. The OCR-only crop experiments isolate preprocessing effects; they do not replace full-system work. Do not claim that YOLO+OCR, CLAHE, or adaptive enhancement is new without a verified literature review.
 
 ## Pipeline
 
@@ -148,9 +148,9 @@ Start with:
 7. [Reproducibility checklist](docs/research/reproducibility_checklist.md)
 8. [Related work starting references](docs/research/literature_review.md)
 9. [Paired comparison protocol](docs/research/paired_comparison.md)
-10. [Three-member task board](docs/research/team_task_board.md)
+10. [Solo full-scope research plan](docs/research/solo_research_plan.md)
 
-The paper must distinguish published results from the team's own results. Leave result cells marked `[EXPERIMENT REQUIRED]` until a real run exists.
+The paper must distinguish published results from the project's own results. Leave result cells marked `[EXPERIMENT REQUIRED]` until a real run exists.
 
 
 ## Dataset intake tools
