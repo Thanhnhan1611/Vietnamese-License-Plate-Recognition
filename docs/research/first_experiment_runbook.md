@@ -42,3 +42,12 @@ Use the same independent group identifiers used during splitting. Compare candid
 ## Reporting
 
 Record commit, data manifest hash, checkpoint hash, versions, configuration, hardware, commands, sample counts, failures and all metrics in the experiment log. Do not write result claims into the manuscript until the metrics can be regenerated from saved artifacts.
+
+
+## Paired comparison
+
+After running E0 and E4 on the same test manifest, use the paired comparator. Example:
+
+    python scripts/compare_ocr_runs.py --baseline results/experiments/E0/predictions.csv --candidate results/experiments/E4/predictions.csv --output results/metrics/E0_vs_E4.json
+
+The script checks matching samples, ground truth and group IDs, then reports the paired exact-match difference with a group-bootstrap interval. Ensure group IDs represent independent vehicles/sequences/plate identities, not per-image row IDs.
