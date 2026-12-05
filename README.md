@@ -153,3 +153,8 @@ The paper must distinguish published results from the team's own results. Leave 
 ## Dataset intake tools
 
 Use `scripts/inspect_dataset.py` to inventory a locally downloaded archive without printing image contents or plate text. Use `scripts/validate_manifest.py` to check crop paths, image readability, exact duplicates, optional bounding boxes and manifest split overlap. Its JSON report stores issue codes and aggregate counts, not raw plate strings or group identifiers. These tools do not prove that a dataset license permits redistribution.
+
+
+## Paired OCR run comparison
+
+Run E0 and E4 on the same test manifest, then compare their local prediction files using `scripts/compare_ocr_runs.py`. The comparator checks identical sample keys, matching ground truth and group IDs, then reports the paired exact-match difference with a group-bootstrap interval. See [paired comparison protocol](docs/research/paired_comparison.md). Keep per-image prediction files local.
