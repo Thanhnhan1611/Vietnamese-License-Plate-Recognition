@@ -146,6 +146,9 @@ Start with:
 5. [Ablation matrix](docs/research/ablation_matrix.md)
 6. [Statistical analysis](docs/research/statistical_analysis.md)
 7. [Reproducibility checklist](docs/research/reproducibility_checklist.md)
+8. [Related work starting references](docs/research/literature_review.md)
+9. [Paired comparison protocol](docs/research/paired_comparison.md)
+10. [Three-member task board](docs/research/team_task_board.md)
 
 The paper must distinguish published results from the team's own results. Leave result cells marked `[EXPERIMENT REQUIRED]` until a real run exists.
 
