@@ -10,6 +10,7 @@ import numpy as np
 from alpr.detector import YoloPlateDetector
 from alpr.metrics import normalize_plate
 from alpr.ocr import EasyOcrReader
+from alpr.postprocessing import check_plate
 from alpr.preprocessing import preprocess
 from alpr.quality import adaptive_preprocess
 
@@ -49,11 +50,15 @@ class ALPRPipeline:
                 processed = preprocess(crop, self.preprocessing_method)
                 selected, quality_values = self.preprocessing_method, None
             raw = self.ocr.read_text(processed)
+            checked = check_plate(raw)
             output.append({
                 "bbox": [x1, y1, x2, y2],
                 "detection_confidence": detection["confidence"],
                 "raw_text": raw,
                 "normalized_text": normalize_plate(raw),
+                "format_status": checked.status,
+                "format_pattern": checked.pattern,
+                "format_suggestions": list(checked.suggestions),
                 "preprocessing_method": selected,
                 "quality": quality_values,
             })
