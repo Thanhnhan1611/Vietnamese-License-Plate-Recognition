@@ -4,7 +4,7 @@
 
 - [ ] Confirm the dataset's research-use license and citation requirements.
 - [ ] Complete `docs/DATASET_CARD.md`.
-- [ ] Prepare an authorized crop manifest with `image_path,ground_truth,group_id,condition,split`.
+- [ ] Download the candidate dataset only after reviewing current access terms and citation requirements.\n- [ ] Inventory the archive with `scripts/inspect_dataset.py`.\n- [ ] Prepare an authorized crop manifest with `image_path,ground_truth,group_id,condition,split`.\n- [ ] Validate the manifest and source images with `scripts/validate_manifest.py`.
 - [ ] Verify annotation quality and group identifiers.
 - [ ] Generate splits with `scripts/split_manifest.py`.
 - [ ] Check split overlap with `scripts/validate_splits.py`.
@@ -21,7 +21,7 @@ pip install -e ".[ocr]"
 Run the same crop manifest for all methods:
 
 ```bash
-python scripts/run_ocr_ablation.py --manifest data/manifests/license_plate_crops.csv --split test --methods original clahe gamma bilateral adaptive_threshold
+python scripts/run_ocr_ablation.py --manifest data/manifests/license_plate_crops.csv --split test --methods original clahe gamma bilateral adaptive
 ```
 
 Inspect `summary.json` for aggregate exact-match accuracy, corpus CER and timing. Inspect `predictions.csv` locally for per-sample failures; do not commit it if it contains plate strings.
