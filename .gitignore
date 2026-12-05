@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and IDEs
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datasets and manifests (may contain private paths/plate IDs)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/train/*
+!data/train/.gitkeep
+data/val/*
+!data/val/.gitkeep
+data/test/*
+!data/test/.gitkeep
+data/manifests/*.csv
+!data/manifests/*template*.csv
+data/manifests/local/
+data/manifests/splits/
+
+# Weights and model artifacts
+models/**/*
+!models/**/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.engine
+*.h5
+*.keras
+
+# Generated outputs and private inference records
+results/experiments/**/predictions*
+results/error_analysis/images/
+results/error_analysis/raw_images/
+*.log

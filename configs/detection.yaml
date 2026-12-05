@@ -1,0 +1,5 @@
+model:
+  weights: models/detection/best.pt
+  image_size: 640
+  confidence: 0.25
+  device: cpu

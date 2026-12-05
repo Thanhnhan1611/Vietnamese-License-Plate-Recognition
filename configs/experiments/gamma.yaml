@@ -1,0 +1,6 @@
+experiment_id: E2
+name: gamma_ocr
+track: ocr_only
+preprocessing: gamma
+ocr_engine: easyocr
+split: test
