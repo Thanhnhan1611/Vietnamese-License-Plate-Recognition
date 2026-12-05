@@ -59,3 +59,6 @@ results/experiments/**/predictions*
 results/error_analysis/images/
 results/error_analysis/raw_images/
 *.log
+
+# Local dataset audit reports may contain private directory metadata
+results/data_audit/
