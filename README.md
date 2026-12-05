@@ -148,3 +148,8 @@ Start with:
 7. [Reproducibility checklist](docs/research/reproducibility_checklist.md)
 
 The paper must distinguish published results from the team's own results. Leave result cells marked `[EXPERIMENT REQUIRED]` until a real run exists.
+
+
+## Dataset intake tools
+
+Use `scripts/inspect_dataset.py` to inventory a locally downloaded archive without printing image contents or plate text. Use `scripts/validate_manifest.py` to check crop paths, image readability, exact duplicates, optional bounding boxes and manifest split overlap. Its JSON report stores issue codes and aggregate counts, not raw plate strings or group identifiers. These tools do not prove that a dataset license permits redistribution.
