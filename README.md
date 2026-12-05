@@ -91,7 +91,28 @@ Create a crop manifest with columns `image_path,ground_truth,group_id,condition,
 python scripts/run_ocr_ablation.py --manifest data/manifests/license_plate_crops.csv --split test --output-dir results/experiments/ocr_ablation --methods original clahe gamma bilateral adaptive_threshold
 ```
 
-The script uses the same OCR engine and test crops for every method and writes per-image predictions plus aggregate metrics. Calibrate selector thresholds on validation data only and freeze them before the final test run. Keep per-image predictions local; they may contain identifying plate strings.
+The script uses the same OCR engine and test crops for every method. It reports preprocessing, OCR and total per-crop latency, plus exact-match accuracy and corpus CER. Calibrate adaptive thresholds on validation data only and freeze them before the final test run. Keep per-image predictions local; they may contain identifying plate strings.
+
+## Detector training and evaluation
+
+Prepare a YOLO dataset YAML with correct paths and class names:
+
+```bash
+python scripts/train_detector.py --data data/yolo/dataset.yaml --weights yolo11n.pt --epochs 50 --image-size 640 --batch 8 --device 0
+python scripts/evaluate_detector.py --weights results/detection_training/baseline/weights/best.pt --data data/yolo/dataset.yaml --split test --device 0
+```
+
+Use `--device cpu` for CPU inference or a compatible GPU index for training. Keep the test split untouched during model selection.
+
+## End-to-end evaluation
+
+Prepare a CSV with columns `source_image,ground_truth,prediction,group_id,condition`. Use an empty prediction when the detector misses a plate. Then run:
+
+```bash
+python scripts/evaluate_e2e.py --input data/manifests/e2e_predictions.csv
+```
+
+Every eligible source image remains in the denominator; detector and OCR misses count as failures.
 
 ## Metrics
 
@@ -99,6 +120,7 @@ The script uses the same OCR engine and test crops for every method and writes p
 - OCR: corpus character error rate (CER), exact-match plate accuracy on ground-truth crops.
 - End-to-end: source-image exact-match accuracy; a missed detection is a failed image.
 - Efficiency: mean/median/P95 latency and hardware details.
+- Paired method comparison: group bootstrap by independent vehicle/sequence/plate unit.
 
 Do not describe OCR-on-ground-truth-crops as end-to-end accuracy. Define the denominator for every metric.
 
@@ -122,6 +144,7 @@ Start with:
 3. [Research proposal](docs/research/proposal.md)
 4. [Experimental protocol](docs/research/experimental_protocol.md)
 5. [Ablation matrix](docs/research/ablation_matrix.md)
-6. [Reproducibility checklist](docs/research/reproducibility_checklist.md)
+6. [Statistical analysis](docs/research/statistical_analysis.md)
+7. [Reproducibility checklist](docs/research/reproducibility_checklist.md)
 
 The paper must distinguish published results from the team's own results. Leave result cells marked `[EXPERIMENT REQUIRED]` until a real run exists.
