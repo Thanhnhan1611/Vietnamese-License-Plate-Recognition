@@ -27,7 +27,9 @@ These are hypotheses, not findings.
 A leakage-aware and reproducible empirical study on Vietnamese plate data, including controlled OCR-only ablations, condition-stratified analysis, paired uncertainty estimates and separate end-to-end evaluation. Novelty must be reassessed after a complete literature search.
 
 ## Scope
-The first study uses a fixed detector and OCR model to isolate preprocessing effects. Architectural model innovation is out of scope unless results and available data justify it.
+The project retains the complete Vietnamese ALPR research and implementation scope. It includes dataset auditing and leakage-resistant splitting; YOLO-based license-plate detection and evaluation; plate cropping; image-quality assessment; fixed and quality-aware preprocessing; OCR and separately evaluated post-processing; complete detector-to-text integration; end-to-end source-image evaluation; latency and error analysis; a reproducible demo; and the research paper.
+
+The OCR-only experiment on ground-truth crops is a controlled sub-study used to isolate the effect of preprocessing from detector errors. It is not a replacement for detector training, system integration or end-to-end evaluation. The quality-aware preprocessing question remains the central methodological focus, while the complete ALPR pipeline remains the project deliverable. Any model or method comparison will be selected based on verified data, compute and empirical evidence; the scope is not reduced in advance.
 
 ## Threats
 Dataset provenance, duplicate/group leakage, subjective quality labels, OCR engine dependence, language/plate-format assumptions, small subgroup sample sizes and domain shift must be documented.
