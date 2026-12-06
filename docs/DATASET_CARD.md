@@ -122,3 +122,43 @@ These local counts describe only the extracted directory that was inventoried; t
 
 ## Current decision
 Keep this Kaggle copy as a **candidate supplemental plate-crop source** for now. Do not replace the full-scope ALPR data plan with it. The complete project still requires a verified source-image detection dataset, plate bounding boxes and a labeled OCR evaluation subset.
+
+
+---
+
+# Candidate sources 3 and 4 — Kaggle Detection and OCR
+
+**Audit state:** Kaggle metadata retrieved and two pages of file listings inspected for each source. The complete listings and annotation formats have not yet been verified. Do not download/train against these sources until the audit is complete.
+
+## Candidate 3 — Detection
+- URL: https://www.kaggle.com/datasets/miahuynh04/vietnamese-license-plate-detection
+- Owner: `miahuynh04`
+- Dataset ID: `6410592`
+- Title: `Vietnamese License Plate Detection`
+- Kaggle metadata description and subtitle: empty in the retrieved metadata.
+- Kaggle license field: `MIT`.
+- Kaggle usability rating in retrieved metadata: `0.1875` (platform metadata only; not an independent data-quality score).
+- First two inspected file-list pages contain paths under `License Plate Detection Dataset/images/test/` with JPG image files. No annotation file has been observed in those two pages.
+- A continuation token was returned after page 2; the full listing is still pending.
+- Do not assume YOLO, Pascal VOC, COCO or any other annotation format until annotation files are found and inspected.
+
+## Candidate 4 — OCR
+- URL: https://www.kaggle.com/datasets/wirqhuy/vietnamese-license-plate-ocr
+- Owner: `wirqhuy`
+- Dataset ID: `9179541`
+- Title: `Vietnamese License Plate OCR`
+- Kaggle metadata description and subtitle: empty in the retrieved metadata.
+- Kaggle license field: `MIT`.
+- Kaggle usability rating in retrieved metadata: `0.25` (platform metadata only; not an independent data-quality score).
+- First two inspected file-list pages contain paths under `lp_ocr_dataset_vi/imgs/train/` with JPG files. No transcript/label file has been observed in those two pages.
+- A continuation token was returned after page 2; the full listing is still pending.
+- Do not infer OCR text from filenames such as `car_1.jpg`; the transcription mapping must be found in a verified annotation file or other explicit source.
+
+## Joint audit decision
+- Both sources are **provisional candidates only**.
+- A Kaggle `MIT` field has been recorded, but check the dataset page, version and any source-specific terms before public redistribution or publication of images. Metadata descriptions are empty in the retrieved JSON.
+- Continue pagination using the latest continuation token returned for each dataset until no token remains.
+- Once the complete listing is available, download only if the file set contains the expected annotation assets and the terms are acceptable.
+- For Detection, inspect whether labels and image paths are paired and whether boxes are valid.
+- For OCR, inspect the exact transcript file, its delimiter/encoding, filename mapping and train/validation/test policy.
+- Do not mark either source accepted or use its existing split as a leakage-safe test split until duplicate/group checks are complete.
