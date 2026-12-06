@@ -62,3 +62,63 @@ License plates can be personal data depending on context. Restrict access to raw
 - [ ] Data validation report generated.
 - [ ] Group identifiers and split policy reviewed.
 - [ ] Frozen train/validation/test manifests saved locally.
+
+
+---
+
+# Candidate source 2 — Kaggle License Plate Dataset
+
+**Status:** locally downloaded candidate under audit. The local copy is not yet accepted as the sole dataset for the full ALPR study.
+
+## Identity and source
+- Kaggle URL: https://www.kaggle.com/datasets/raidendg/license-plate-dataset
+- Owner: `raidendg`
+- Dataset slug: `license-plate-dataset`
+- Kaggle dataset ID: `8288360`
+- Title: `license-plate-dataset`
+- Subtitle in Kaggle metadata: `Vietnamese License plate recognition`
+- Metadata description identifies it as a Vietnamese vehicle license-plate CCTV dataset and describes raw CCTV footage/image frames for ALPR, detection, tracking, low-light enhancement and motion-blur research.
+- Source field in metadata: `CCTV`.
+
+## License and usage — unresolved discrepancy
+The Kaggle metadata supplied during the audit contains:
+- Kaggle license field: `MIT`.
+- Dataset description text: “All data are free to use for research and non-commercial experimentation.”
+
+These statements are not fully consistent: the MIT label is permissive, while the prose explicitly limits the described permission to research/non-commercial experimentation. Until the dataset publisher confirms which terms control and whether publication/redistribution of images is permitted:
+- use only for internal academic, non-commercial experiments consistent with the description;
+- do not redistribute, mirror, or commit the raw images;
+- do not include identifiable plate images in a public paper/demo/repository without explicit permission;
+- retain a copy of the Kaggle metadata and the source URL in the research record.
+
+This card records the metadata; it is not a legal determination.
+
+## Local copy inspected by the project
+The user-provided local inventory for `D:\\ML\\datasets\\VNLP` reports:
+- 1,000 files total;
+- 1,000 `.jpg` images;
+- 0 annotation files among the extensions scanned by `scripts/inspect_dataset.py`;
+- 24,747,135 bytes of image data;
+- all discovered JPG files directly under the dataset root.
+
+The user reports that the inspected images are cropped plate images. The listed sample filenames are numeric (for example `10148.jpg`, `10149.jpg`), which does not by itself provide a readable OCR transcript.
+
+These local counts describe only the extracted directory that was inventoried; they do not establish the total number or complete structure of files hosted on Kaggle.
+
+## Suitability for the full ALPR project
+- **OCR/preprocessing:** potentially useful as unlabeled plate-crop images for qualitative inspection, preprocessing tests and OCR inference. It cannot support CER/exact-match claims until a verified ground-truth transcription is available for each evaluated crop.
+- **Detection:** the locally inspected plate crops are not full vehicle/source images with plate bounding boxes, so they cannot serve as the detection training/evaluation set for vehicle-to-plate localization.
+- **End-to-end ALPR:** cannot be evaluated from plate crops alone; source images with verified plate boxes are required.
+- **Tracking:** no sequence/video or track annotations have been verified in the local copy.
+
+## Remaining audit questions
+- [ ] Finish paging through the Kaggle file listing and record the complete file inventory.
+- [ ] Confirm whether the hosted dataset contains other folders, source frames, videos, annotation files or OCR labels not present in the current local folder.
+- [ ] Inspect the Kaggle Data Card/version history and obtain publisher clarification on the MIT vs non-commercial wording.
+- [ ] Identify whether any plate crops have paired transcriptions and how those labels are linked.
+- [ ] Record whether images are Vietnamese plates and document any non-Vietnamese/out-of-scope samples.
+- [ ] Determine whether the data has repeated frames or repeated plate identities before splitting.
+- [ ] Do not use numeric filenames as OCR ground truth.
+
+## Current decision
+Keep this Kaggle copy as a **candidate supplemental plate-crop source** for now. Do not replace the full-scope ALPR data plan with it. The complete project still requires a verified source-image detection dataset, plate bounding boxes and a labeled OCR evaluation subset.
