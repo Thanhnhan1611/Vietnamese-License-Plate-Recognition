@@ -1,0 +1,12 @@
+# Initial heuristics only; calibrate on validation data and freeze before testing.
+adaptive:
+  low_brightness: 75.0
+  low_contrast: 28.0
+methods:
+  - original
+  - grayscale
+  - clahe
+  - gamma
+  - bilateral
+  - sharpen
+  - adaptive_threshold

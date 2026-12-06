@@ -1,0 +1,9 @@
+experiment_id: E4
+name: quality_aware_adaptive
+track: ocr_only
+preprocessing: adaptive
+ocr_engine: easyocr
+split: test
+thresholds:
+  low_brightness: 75.0
+  low_contrast: 28.0

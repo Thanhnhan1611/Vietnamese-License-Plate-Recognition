@@ -1,0 +1,6 @@
+experiment_id: E1
+name: clahe_ocr
+track: ocr_only
+preprocessing: clahe
+ocr_engine: easyocr
+split: test

@@ -1,0 +1,6 @@
+experiment_id: E0
+name: original_crop_ocr
+track: ocr_only
+preprocessing: original
+ocr_engine: easyocr
+split: test
